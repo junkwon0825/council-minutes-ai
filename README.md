@@ -139,12 +139,28 @@ Evidence
 
 ## Static Demo (합성 데이터)
 
+**공개 URL: https://council-issue-radar-demo.vercel.app**
+
 실제 시스템의 화면 구성만 보여 주는 **정적 데모**입니다. `demo_static/`에 있으며 백엔드·DB·LLM 없이 `index.html`과 `data.js`만으로 동작합니다.
 
-- 모든 의회명·발언자·문장·수치는 `demo_static/generate_synthetic.py`(seed 고정)로 만든 **합성 데이터**이며, 대회 데이터를 사용하지 않습니다.
+- 모든 의회명·발언자·문장·수치는 `demo_static/generate_synthetic.py`(seed 고정)로 만든 **합성 데이터**이며, 대회 데이터를 사용하지 않습니다. 화면 상단에도 "합성 데모 데이터" 문구를 표시합니다.
 - `examples/*.json`은 합성 표기가 있으나 생성 근거(스크립트·원본 대조)를 확인하지 못해 데모에서 사용하지 않았습니다.
-- 배포 URL: 아직 없음 (호스팅 인증 미완료).
-- 스크린샷은 배포본이 아니라 **로컬 정적 서버 빌드**를 Playwright(1440×900, 390×844)로 촬영했습니다.
+- 대회 규정은 확인하지 못했습니다. 그래서 원문·파생 텍스트·실제 데이터의 집계 수치는 포함하지 않습니다.
+
+### 배포 방식
+- Vercel Git 연동: 프로젝트 `council-issue-radar-demo`, Root Directory=`demo_static`, `main` push 시 자동 배포
+- 검증(2026-11-29): 로그인 없이 HTTP 200, 3개 화면(이슈 목록·확산 타임라인·다음 달 전망) 콘솔 오류 0건, 390px 모바일 가로 넘침 없음(Playwright), 배포본의 `index.html`·`data.js`·`generate_synthetic.py`가 `main`의 `demo_static`과 일치(줄바꿈 제외)
+- 스크린샷은 배포본 기준으로 Playwright(1440×900, 390×844)로 촬영했습니다.
+
+### 로컬 재현
+```bash
+cd demo_static
+python generate_synthetic.py      # data.js 재생성 (같은 시드면 항상 같은 결과)
+python -m http.server 8765        # http://localhost:8765/
+```
+
+### 한계
+합성 데이터라 실제 시스템 성능과 무관하며, 백엔드·DB·LLM은 배포하지 않았습니다. 전망 값은 합성 시계열에서 계산한 화면 예시입니다.
 
 | 이슈 목록 | 확산 타임라인 | 다음 달 전망 |
 |---|---|---|

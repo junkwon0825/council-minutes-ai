@@ -1,5 +1,7 @@
 # 의정 이슈 레이더 — 정적 데모
 
+공개 URL: https://council-issue-radar-demo.vercel.app
+
 실제 시스템(Streamlit + PostgreSQL/pgvector + 로컬 LLM)의 **화면 구성만** 보여 주는 정적 데모입니다.
 
 - **모든 데이터는 합성입니다.** 의회명(A~F도의회), 발언자(김○○ 위원 등), 문장, 수치는 `generate_synthetic.py`가 고정 시드(`20260101`)로 만든 가상 값이며, 대회 데이터를 읽거나 참고하지 않습니다.
