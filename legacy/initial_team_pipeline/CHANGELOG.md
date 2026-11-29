@@ -37,7 +37,7 @@
   - 추천 임베딩 모델 프리셋 딕셔너리(`EMBEDDING_PRESETS`) 및 별칭 자동 해석 헬퍼(`resolve_embedding_model`) 구현.
 - **회의록 TSV 데이터 파서 ([`src/parser.py`](file:///c:/study/Projects/team-ggeodeureok/src/parser.py))**:
   - `clean_text`: 비표준 공백(`\xa0`), 중복 공백, 불필요한 제어 문자 정제.
-  - `parse_speaker`: 직함(`PREFIX_POSITIONS`, `SUFFIX_POSITIONS`)과 순수 성명을 규칙 기반으로 자동 분리 (예: `'위원장이상정'` → `('위원장', '이상정')`).
+  - `parse_speaker`: 직함(`PREFIX_POSITIONS`, `SUFFIX_POSITIONS`)과 순수 성명을 규칙 기반으로 자동 분리 (예: `'위원장김○○'` → `('위원장', '김○○')`).
   - `parse_date`: `YYYYMMDD` 문자열을 정수형 `year`, `month`, `day` 및 ISO 형식 날짜로 분해하여 메타데이터 필터링 지원.
   - `parse_tsv_row`: 7개 TSV 컬럼을 구조화된 딕셔너리로 변환.
 - **발언 단위 청킹 모듈 ([`src/chunker.py`](file:///c:/study/Projects/team-ggeodeureok/src/chunker.py))**:

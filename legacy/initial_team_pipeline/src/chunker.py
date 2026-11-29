@@ -56,7 +56,7 @@ class CouncilMinuteChunker:
         row_id = record.get("row_id", 0)
 
         for chunk_idx, chunk_text in enumerate(chunk_texts):
-            # 고유 chunk_id: e.g. 충북_20240123_r142_c0
+            # 고유 chunk_id: e.g. A도_20240101_r142_c0
             chunk_id = f"{region}_{date_str}_r{row_id}_c{chunk_idx}"
 
             # ChromaDB 호환 메타데이터 생성 (모든 값은 str, int, float, bool)

@@ -115,13 +115,13 @@ ollama pull huihui_ai/exaone3.5-abliterated
 
 | 컬럼명 | 설명 | 예시 |
 | :--- | :--- | :--- |
-| `date` | 회의 일자 (YYYYMMDD) | `20240123` |
-| `assembly` | 의회명 | `충청북도의회` |
-| `agenda_title` | 안건명 | `제414회 충청북도의회 임시회 제2차 본회의` |
+| `date` | 회의 일자 (YYYYMMDD) | `20240101` |
+| `assembly` | 의회명 | `A도의회` |
+| `agenda_title` | 안건명 | `제000회 A도의회 임시회 제0차 본회의` |
 | `speaker_role` | 발언자 역할 | `위원장` |
-| `speaker_name` | 발언자 성명 | `이상정` |
+| `speaker_name` | 발언자 성명 | `김○○` |
 | `speaker_type` | 발언자 소속 구분 | `의회` / `집행부` / `미상` |
-| `utterance` | 발언 내용 본문 | `성원이 되었으므로 제414회 ... 개의를 선포합니다.` |
+| `utterance` | 발언 내용 본문 | `(가상 예시) 회의 개의를 선포합니다.` |
 
 ### 2) ChromaDB 색인 메타데이터 스키마
 ChromaDB의 빠른 `where` 연산(단일 및 `$and` 복합 조건)에 최적화된 스칼라 데이터 타입을 가집니다:
@@ -132,10 +132,10 @@ ChromaDB의 빠른 `where` 연산(단일 및 `$and` 복합 조건)에 최적화�
 | | `year` | `int` | 회의 연도 (예: `2024`) |
 | | `month` | `int` | 회의 월 (예: `1`) |
 | | `day` | `int` | 회의 일 (예: `23`) |
-| **지역/의회** | `assembly` | `str` | 전체 의회명 (예: `경기도의회`, `충청북도의회`) |
+| **지역/의회** | `assembly` | `str` | 전체 의회명 (예: `A도의회`, `B도의회`) |
 | | `region` | `str` | 광역 지자체 약칭 (`경기`, `충북`, `충남`, `강원`, `기타`) |
 | **안건 축** | `agenda_title` | `str` | 정제된 안건 제목 (최대 250자) |
-| **발언자 축** | `speaker_name` | `str` | 순수 성명 (예: `김꽃임`, `김동연`) |
+| **발언자 축** | `speaker_name` | `str` | 순수 성명 (예: `이○○`, `박○○`) |
 | | `speaker_position` | `str` | 직함 (예: `위원장`, `도지사`, `의원`, `일반`) |
 | | `speaker_role` | `str` | 원본 역할 표기 |
 | | `speaker_type` | `str` | 소속 구분 (`의회`, `집행부`, `미상`) |
@@ -291,12 +291,12 @@ python query_search.py "청년 일자리 및 주거 지원 방안"
 
 ### 2) 특정 의회 + 특정 연도 필터링
 ```bash
-python query_search.py "예산안 심사 및 심의" --assembly "경기도의회" --year 2024
+python query_search.py "예산안 심사 및 심의" --assembly "A도의회" --year 2024
 ```
 
 ### 3) 특정 발언자 필터링 및 출력 개수 지정
 ```bash
-python query_search.py "도정 질의 및 공공기관 이전" --speaker "김동연" -k 5
+python query_search.py "도정 질의 및 공공기관 이전" --speaker "박○○" -k 5
 ```
 
 ### 4) 특정 임베딩 모델 및 컬렉션 지정 검색
@@ -315,7 +315,7 @@ python query_search.py "행정사무감사 시정조치" -m arctic-ko -c council
 - `-c`, `--collection`: 검색 대상 컬렉션명 (기본값: `local_council_minutes`)
 - `--assembly`: 의회명 필터 (예: `"경기도의회"`, `"충청북도의회"`, `"강원특별자치도의회"`)
 - `--year`: 연도 필터 (정수, 예: `2024`, `2025`)
-- `--speaker`: 발언자 성명 필터 (예: `"김동연"`, `"이상정"`)
+- `--speaker`: 발언자 성명 필터 (예: `"박○○"`, `"김○○"`)
 - `-k`, `--limit`: 출력할 유사 문서 수 (기본값: `3`)
 
 ---
@@ -398,7 +398,7 @@ EMBEDDING_MODEL_NAME = os.getenv("EMBEDDING_MODEL_NAME", EMBEDDING_PRESETS["arct
   - `EMBEDDING_PRESETS` 딕셔너리 (`arctic-ko`, `kure` 등) 및 별칭 매핑 함수 `resolve_embedding_model()`
 - **[`src/parser.py`](file:///c:/study/Projects/team-ggeodeureok/src/parser.py)**:
   - `clean_text()`: 비표준 공백(`\xa0` 등) 정규화
-  - `parse_speaker()`: `위원장이상정` -> `('위원장', '이상정')` 직함/성명 자동 분리
+  - `parse_speaker()`: `위원장김○○` -> `('위원장', '김○○')` 직함/성명 자동 분리
   - `parse_date()`: `YYYYMMDD` 문자열을 정수형 `year`, `month`, `day`로 분해
   - `parse_tsv_row()`: 7개 컬럼 TSV 레코드 파싱
 - **[`src/chunker.py`](file:///c:/study/Projects/team-ggeodeureok/src/chunker.py) (`CouncilMinuteChunker`)**:

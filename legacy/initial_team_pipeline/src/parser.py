@@ -32,15 +32,15 @@ def parse_speaker(raw_speaker: str) -> Tuple[str, str]:
     """
     화자 문자열에서 직함(position)과 순수 이름(clean_name) 분리
     예:
-      '위원장이상정' -> ('위원장', '이상정')
+      '위원장김○○' -> ('위원장', '김○○')
       '노금식의원'   -> ('의원', '노금식')
-      '김동연'       -> ('일반', '김동연')
+      '박○○'       -> ('일반', '박○○')
     """
     speaker = clean_text(raw_speaker)
     if not speaker or speaker == "미상":
         return "미상", "미상"
 
-    # 1. 접두사 직함 검사 (예: 위원장이상정)
+    # 1. 접두사 직함 검사 (예: 위원장김○○)
     for pos in PREFIX_POSITIONS:
         if speaker.startswith(pos):
             clean_name = speaker[len(pos):].strip()
