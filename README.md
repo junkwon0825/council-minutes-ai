@@ -172,7 +172,7 @@ demo/           Streamlit web
 demo_static/    Static demo (synthetic data)
 docs/           Retrieval / LLM comparison / troubleshooting
 notebooks/      Search / forecast evaluation notebooks
-examples/       Public sample outputs
+examples/       Sample JSON (합성 여부 미확인, 데모에서 사용하지 않음)
 legacy/         Initial team pipeline snapshot
 presentation/   Final presentation PDF
 scripts/        Run / validation scripts
