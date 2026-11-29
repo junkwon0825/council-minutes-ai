@@ -137,6 +137,19 @@ Evidence
 - Streamlit: `demo/final_app.py`
 - 실행: `scripts/run_final_app.sh`
 
+## Static Demo (합성 데이터)
+
+실제 시스템의 화면 구성만 보여 주는 **정적 데모**입니다. `demo_static/`에 있으며 백엔드·DB·LLM 없이 `index.html`과 `data.js`만으로 동작합니다.
+
+- 모든 의회명·발언자·문장·수치는 `demo_static/generate_synthetic.py`(seed 고정)로 만든 **합성 데이터**이며, 대회 데이터를 사용하지 않습니다.
+- `examples/*.json`은 합성 표기가 있으나 생성 근거(스크립트·원본 대조)를 확인하지 못해 데모에서 사용하지 않았습니다.
+- 배포 URL: 아직 없음 (호스팅 인증 미완료).
+- 스크린샷은 배포본이 아니라 **로컬 정적 서버 빌드**를 Playwright(1440×900, 390×844)로 촬영했습니다.
+
+| 이슈 목록 | 확산 타임라인 | 다음 달 전망 |
+|---|---|---|
+| ![list](docs/screenshots/demo_list_desktop.png) | ![timeline](docs/screenshots/demo_timeline_desktop.png) | ![forecast](docs/screenshots/demo_forecast_desktop.png) |
+
 ## Run
 
 ```bash
@@ -156,6 +169,7 @@ bash scripts/run_final_app.sh
 ```text
 agent/          Local LLM Agent / retrieval tools
 demo/           Streamlit web
+demo_static/    Static demo (synthetic data)
 docs/           Retrieval / LLM comparison / troubleshooting
 notebooks/      Search / forecast evaluation notebooks
 examples/       Public sample outputs
